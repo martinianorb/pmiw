@@ -8,13 +8,14 @@ class Fondo {
   mover() {
     this.x = this.x - this.velocidad;
 
-
+    // cuando la imagen se corrió un ancho entero, vuelve a empezar
     if (this.x <= -800) {
       this.x = 0;
     }
   }
 
   dibujar() {
+    // dos imágenes pegadas, una al lado de la otra, para que no queden huecos
     image(imagenFondo, this.x, 0, 800, 400);
     image(imagenFondo, this.x + 800, 0, 800, 400);
 

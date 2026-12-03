@@ -1,13 +1,19 @@
 class Jugador {
   constructor() {
-    this.x = 100;
+    this.x = 150;
+    this.xMax = 400;       // hasta acá avanza, después se queda quieto
+    this.velocidad = 1;    // CAMBIO: antes era 2, ahora avanza más despacio
     this.y = 150;
     this.saltando = false;
     this.contador = 0;
-    this.ft = 0;       
+    this.ft = 0;
   }
 
   mover() {
+    // avanza hacia la derecha hasta llegar a xMax
+    if (this.x < this.xMax) {
+      this.x = this.x + this.velocidad;
+    }
 
     this.ft = this.ft + 0.10;
     if (this.ft >= imagenesJugador.length) {
@@ -20,6 +26,14 @@ class Jugador {
         this.saltando = false;
         this.contador = 0;
       }
+    }
+  }
+
+  retroceder() {
+    // cuando choca, lo tira hacia atrás
+    this.x = this.x - 100;
+    if (this.x < 0) {
+      this.x = 0;
     }
   }
 
@@ -47,7 +61,6 @@ class Jugador {
     noStroke();
     if (this.saltando == true) {
       fill(0, 0, 0, 80);
-  
     } else {
       image(img, this.x, this.y, 100, 100);
     }
