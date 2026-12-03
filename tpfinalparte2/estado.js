@@ -1,6 +1,6 @@
 class Estado {
   constructor() {
-    this.actual = "jugando";
+    this.actual = "inicio";   // CAMBIO: antes era "jugando"
   }
 
   cambiar(nuevo) {
